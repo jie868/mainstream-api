@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商商品文案 - 淘宝·拼多多·京东爆款文案生成</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="bg-decoration">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🛒</span>
+                <span class="logo-text">电商商品文案生成器</span>
+            </div>
+            <p class="subtitle">淘宝 · 拼多多 · 京东 · 抖音小店 爆款文案一键生成</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label>📦 商品名称</label>
+                    <input type="text" id="productName" placeholder="例如：韩版宽松显瘦连衣裙">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>🏷️ 商品品类</label>
+                        <select id="category">
+                            <option value="">请选择品类</option>
+                            <option value="服装">服装鞋包</option>
+                            <option value="美妆">美妆护肤</option>
+                            <option value="数码">数码电器</option>
+                            <option value="食品">食品生鲜</option>
+                            <option value="家居">家居日用</option>
+                            <option value="母婴">母婴用品</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>💰 价格区间</label>
+                        <select id="priceRange">
+                            <option value="">选择价位</option>
+                            <option value="0-50">低价（0-50元）</option>
+                            <option value="50-100">中价（50-100元）</option>
+                            <option value="100-300">中高（100-300元）</option>
+                            <option value="300-1000">高价（300-1000元）</option>
+                            <option value="1000+">高端（1000元+）</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>✨ 核心卖点（必填）</label>
+                    <textarea id="sellingPoints" placeholder="描述商品的核心卖点，例如：&#10;• 面料柔软，穿着舒适&#10;• 显瘦遮肉，适合微胖&#10;• 做工精细，不起球不变形" rows="4"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>👥 目标人群（选填）</label>
+                    <input type="text" id="targetAudience" placeholder="例如：18-25岁学生党、职场女性、宝妈">
+                </div>
+                
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">🚀 生成爆款文案</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span>生成中...
+                    </span>
+                </button>
+                
+                <p class="price-tip">💰 每次仅需0.03元，千次使用仅30元</p>
+            </div>
+            
+            <!-- 输出区域 -->
+            <div id="outputSection" class="output-section" style="display:none">
+                <div class="output-header">
+                    <h3>✨ 生成结果</h3>
+                    <button id="copyBtn" class="copy-btn">📋 复制全文</button>
+                </div>
+                <div id="outputContent" class="output-content"></div>
+            </div>
+            
+            <!-- 加载状态 -->
+            <div id="loadingState" class="loading-state" style="display:none">
+                <div class="loading-spinner"></div>
+                <p>正在生成爆款文案...</p>
+            </div>
+            
+            <!-- 错误提示 -->
+            <div id="errorState" class="error-state" style="display:none">
+                <p id="errorMessage"></p>
+                <button onclick="retry()" class="retry-btn">重试</button>
+            </div>
+        </main>
+        
+        <!-- 平台特性 -->
+        <section class="platform-section">
+            <h3>🎯 平台文案差异</h3>
+            <div class="platform-cards">
+                <div class="platform-card">
+                    <div class="platform-icon">🐱</div>
+                    <h4>淘宝/天猫</h4>
+                    <p>标题权重高，SEO关键词堆叠</p>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">🍎</div>
+                    <h4>拼多多</h4>
+                    <p>低价走量，评价权重极高</p>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">🏬</div>
+                    <h4>京东</h4>
+                    <p>品质导向，自营+物流是卖点</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p>Powered by AI · 助力电商爆单</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

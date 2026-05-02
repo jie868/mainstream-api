@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历优化+面试话术 - 求职必备神器</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="bg-decoration">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💼</span>
+                <span class="logo-text">简历优化 + 面试话术</span>
+            </div>
+            <p class="subtitle">春招必备 · HR视角专业优化 · 面试回答一次到位</p>
+        </header>
+        
+        <main class="main-content">
+            <!-- 模式切换 -->
+            <div class="mode-tabs">
+                <button class="mode-tab active" data-mode="resume">📄 简历优化</button>
+                <button class="mode-tab" data-mode="interview">🎤 面试话术</button>
+            </div>
+            
+            <!-- 简历优化表单 -->
+            <div id="resumeForm" class="input-section">
+                <div class="form-group">
+                    <label>📝 原简历内容</label>
+                    <textarea id="resumeInput" placeholder="粘贴你的简历内容，可以是完整的，也可以是单个经历描述" rows="8"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🎯 目标岗位</label>
+                    <input type="text" id="positionInput" placeholder="例如：产品经理/运营专员/前端开发">
+                </div>
+                <button id="optimizeBtn" class="generate-btn">
+                    <span class="btn-text">✨ 开始优化简历</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span>优化中...
+                    </span>
+                </button>
+                <p class="price-tip">💰 每次0.10元，春招特惠</p>
+            </div>
+            
+            <!-- 面试话术表单 -->
+            <div id="interviewForm" class="input-section" style="display:none">
+                <div class="form-group">
+                    <label>🎯 应聘岗位</label>
+                    <input type="text" id="interviewPosition" placeholder="例如：高级产品经理">
+                </div>
+                <div class="form-group">
+                    <label>❓ 面试问题</label>
+                    <textarea id="interviewQuestion" placeholder="输入面试官问你的问题，例如：介绍一下你最有成就感的项目" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>👤 个人背景（选填）</label>
+                    <textarea id="userBackground" placeholder="补充你的背景信息，帮助生成更精准的回答" rows="3"></textarea>
+                </div>
+                <button id="scriptBtn" class="generate-btn">
+                    <span class="btn-text">🎤 生成回答话术</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span>生成中...
+                    </span>
+                </button>
+                <p class="price-tip">💰 每次0.10元</p>
+            </div>
+            
+            <!-- 输出区域 -->
+            <div id="outputSection" class="output-section" style="display:none">
+                <div class="output-header">
+                    <h3>✨ 优化结果</h3>
+                    <button id="copyBtn" class="copy-btn">📋 复制全文</button>
+                </div>
+                <div id="outputContent" class="output-content"></div>
+            </div>
+            
+            <!-- 加载状态 -->
+            <div id="loadingState" class="loading-state" style="display:none">
+                <div class="loading-spinner"></div>
+                <p>正在分析你的简历...</p>
+            </div>
+            
+            <!-- 错误提示 -->
+            <div id="errorState" class="error-state" style="display:none">
+                <p id="errorMessage"></p>
+                <button onclick="retry()" class="retry-btn">重试</button>
+            </div>
+        </main>
+        
+        <!-- 功能说明 -->
+        <section class="feature-section">
+            <h3>🎯 服务特色</h3>
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <div class="feature-icon">👔</div>
+                    <h4>HR视角优化</h4>
+                    <p>10年+HR经验，精准把握招聘需求</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>STAR法则</h4>
+                    <p>情境-任务-行动-结果，量化成果</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h4>关键词匹配</h4>
+                    <p>ATS系统关键词，提升简历通过率</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>避坑提醒</h4>
+                    <p>提前预判追问方向，面试有底气</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p>Powered by AI · 助你拿下心仪Offer</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

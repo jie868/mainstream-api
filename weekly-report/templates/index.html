@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周报/工作汇报生成器 - 打工人必备</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="bg-decoration">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <span class="logo-text">周报/工作汇报生成器</span>
+            </div>
+            <p class="subtitle">告别加班写周报 · 3秒生成领导爱看的汇报</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="input-section">
+                <div class="form-group">
+                    <label>📝 本周/本月工作内容</label>
+                    <textarea id="workContent" placeholder="输入你的工作内容，可以是零散的要点：&#10;&#10;• 完成了用户调研报告&#10;• 跟进了产品迭代&#10;• 开了几次跨部门会议&#10;• 处理了一些客户反馈&#10;&#10;越详细生成越精准" rows="8"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>📋 汇报类型</label>
+                    <div class="type-cards">
+                        <label class="type-card">
+                            <input type="radio" name="reportType" value="weekly" checked>
+                            <div class="type-content">
+                                <span class="type-icon">📅</span>
+                                <span class="type-name">周报</span>
+                                <span class="type-desc">本周总结+下周计划</span>
+                            </div>
+                        </label>
+                        <label class="type-card">
+                            <input type="radio" name="reportType" value="monthly">
+                            <div class="type-content">
+                                <span class="type-icon">📆</span>
+                                <span class="type-name">月报</span>
+                                <span class="type-desc">月度成果+数据复盘</span>
+                            </div>
+                        </label>
+                        <label class="type-card">
+                            <input type="radio" name="reportType" value="presentation">
+                            <div class="type-content">
+                                <span class="type-icon">🎤</span>
+                                <span class="type-name">述职</span>
+                                <span class="type-desc">个人价值+未来规划</span>
+                            </div>
+                        </label>
+                        <label class="type-card">
+                            <input type="radio" name="reportType" value="project">
+                            <div class="type-content">
+                                <span class="type-icon">🚀</span>
+                                <span class="type-name">项目汇报</span>
+                                <span class="type-desc">进展+问题+计划</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">✨ 生成汇报</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span>生成中...
+                    </span>
+                </button>
+                
+                <p class="price-tip">💰 每次仅需0.02元，每周刚需超划算</p>
+            </div>
+            
+            <!-- 输出区域 -->
+            <div id="outputSection" class="output-section" style="display:none">
+                <div class="output-header">
+                    <h3>✨ 生成结果</h3>
+                    <button id="copyBtn" class="copy-btn">📋 复制全文</button>
+                </div>
+                <div id="outputContent" class="output-content"></div>
+            </div>
+            
+            <!-- 加载状态 -->
+            <div id="loadingState" class="loading-state" style="display:none">
+                <div class="loading-spinner"></div>
+                <p>正在生成汇报...</p>
+                <p class="loading-tip">量化思维+成果导向</p>
+            </div>
+            
+            <!-- 错误提示 -->
+            <div id="errorState" class="error-state" style="display:none">
+                <p id="errorMessage"></p>
+                <button onclick="retry()" class="retry-btn">重试</button>
+            </div>
+        </main>
+        
+        <!-- 技巧提示 -->
+        <section class="tips-section">
+            <h3>💡 领导爱看的汇报技巧</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">1️⃣</div>
+                    <h4>成果前置</h4>
+                    <p>先说结果，再说过程</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">2️⃣</div>
+                    <h4>数据说话</h4>
+                    <p>"提升了"→"提升30%"</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">3️⃣</div>
+                    <h4>问题带方案</h4>
+                    <p>汇报问题要带解决方案</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">4️⃣</div>
+                    <h4>未来导向</h4>
+                    <p>下周计划要具体可执行</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p>Powered by AI · 打工人的汇报神器</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

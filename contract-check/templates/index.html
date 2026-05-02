@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合同风险审查 - 签合同前必查</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="bg-decoration">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+        </div>
+        
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚖️</span>
+                <span class="logo-text">合同风险审查</span>
+            </div>
+            <p class="subtitle">租房 · 劳动 · 购房 · 服务合同 风险一键识别</p>
+        </header>
+        
+        <main class="main-content">
+            <div class="input-section">
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <p>本工具仅供参考，不构成法律意见。重大合同建议咨询专业律师。</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>📄 合同类型</label>
+                    <select id="contractType">
+                        <option value="">自动识别</option>
+                        <option value="租房合同">租房合同</option>
+                        <option value="劳动合同">劳动合同</option>
+                        <option value="购房合同">购房合同</option>
+                        <option value="服务合同">服务合同</option>
+                        <option value="贷款合同">贷款合同</option>
+                        <option value="其他">其他合同</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>📝 合同全文（必填）</label>
+                    <textarea id="contractText" placeholder="粘贴合同全文或关键条款..." rows="12"></textarea>
+                    <p class="form-tip">支持粘贴合同全文或关键条款，完整合同审查更准确</p>
+                </div>
+                
+                <button id="checkBtn" class="generate-btn">
+                    <span class="btn-text">🔍 开始审查</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span>审查中...
+                    </span>
+                </button>
+                
+                <p class="price-tip">💰 每次0.10元，签约前必查</p>
+            </div>
+            
+            <!-- 输出区域 -->
+            <div id="outputSection" class="output-section" style="display:none">
+                <div class="output-header">
+                    <h3>🔍 审查结果</h3>
+                    <button id="copyBtn" class="copy-btn">📋 复制全文</button>
+                </div>
+                <div id="outputContent" class="output-content"></div>
+            </div>
+            
+            <!-- 加载状态 -->
+            <div id="loadingState" class="loading-state" style="display:none">
+                <div class="loading-spinner"></div>
+                <p>AI律师正在审查合同...</p>
+                <p class="loading-tip">识别风险条款中，请稍候</p>
+            </div>
+            
+            <!-- 错误提示 -->
+            <div id="errorState" class="error-state" style="display:none">
+                <p id="errorMessage"></p>
+                <button onclick="retry()" class="retry-btn">重试</button>
+            </div>
+        </main>
+        
+        <!-- 常见风险 -->
+        <section class="risk-section">
+            <h3>🚨 常见高风险条款</h3>
+            <div class="risk-cards">
+                <div class="risk-card">
+                    <div class="risk-level high">🔴</div>
+                    <h4>租房押金不退</h4>
+                    <p>押金应在扣除合理损耗后全额退还</p>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-level high">🔴</div>
+                    <h4>试用期不缴社保</h4>
+                    <p>试用期也必须缴纳社保</p>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-level medium">🟡</div>
+                    <h4>违约金过高</h4>
+                    <p>违约金不应超过损失的30%</p>
+                </div>
+                <div class="risk-card">
+                    <div class="risk-level medium">🟡</div>
+                    <h4>服务不满意不退款</h4>
+                    <p>消费者有权要求退款</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <p>Powered by AI · 签约前查一查，权益有保障</p>
+            <p class="disclaimer">⚠️ 本工具仅供参考，不构成法律意见</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

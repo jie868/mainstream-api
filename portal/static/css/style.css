@@ -1,0 +1,455 @@
+/* 统一入口页面 - 暗色科技风 */
+
+/* ============ 基础变量 ============ */
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-card: #1a2333;
+    --text-primary: #ffffff;
+    --text-secondary: #c4c9d4;
+    --text-muted: #6b7a8f;
+    --accent-1: #ff6b9d;
+    --accent-2: #3b82f6;
+    --accent-3: #ff6b35;
+    --accent-4: #4a9eff;
+    --accent-5: #d4af37;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ============ 基础样式 ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+/* ============ 背景 ============ */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.25;
+}
+
+.orb-1 {
+    width: 600px;
+    height: 600px;
+    background: #ff6b9d;
+    top: -200px;
+    right: -200px;
+}
+
+.orb-2 {
+    width: 500px;
+    height: 500px;
+    background: #3b82f6;
+    bottom: 20%;
+    left: -200px;
+}
+
+.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: #4a9eff;
+    top: 50%;
+    right: 10%;
+}
+
+/* ============ 头部 ============ */
+.header {
+    text-align: center;
+    padding: 60px 0 40px;
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.logo-icon {
+    font-size: 48px;
+}
+
+.logo-text {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff6b9d, #3b82f6, #4a9eff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b9d, #ff9f43);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ============ 产品卡片 ============ */
+.main-content {
+    position: relative;
+    z-index: 1;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.product-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+.card-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-card);
+    opacity: 0.95;
+}
+
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+}
+
+.card-content {
+    position: relative;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.card-info {
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.card-info h3 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.card-info p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.card-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.card-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.card-tags span {
+    padding: 4px 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.card-arrow {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.product-card:hover .card-arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+}
+
+/* ============ 市场分析 ============ */
+.market-section {
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.market-section h3 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.market-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+}
+
+.market-card h4 {
+    font-size: 15px;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.market-card ul {
+    list-style: none;
+}
+
+.market-card li {
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.market-card li:last-child {
+    border-bottom: none;
+}
+
+/* ============ 技术架构 ============ */
+.tech-section {
+    margin-top: 60px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tech-section h3 {
+    margin-bottom: 24px;
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.tech-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.tech-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 24px;
+    background: var(--bg-card);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.tech-icon {
+    font-size: 24px;
+}
+
+.tech-item span:last-child {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.tech-arrow {
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+.tech-desc {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ============ 定价策略 ============ */
+.pricing-section {
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.pricing-section h3 {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 20px;
+    color: var(--text-secondary);
+}
+
+.pricing-table {
+    background: var(--bg-card);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.pricing-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.pricing-row:last-child {
+    border-bottom: none;
+}
+
+.pricing-row.header {
+    background: rgba(255, 255, 255, 0.03);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.pricing-row:not(.header) {
+    font-size: 14px;
+}
+
+.pricing-row span:not(:first-child) {
+    text-align: right;
+}
+
+/* ============ 底部 ============ */
+.footer {
+    text-align: center;
+    padding: 60px 0 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.footer-desc {
+    margin-top: 8px;
+    font-size: 13px !important;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 600px) {
+    .logo-text {
+        font-size: 32px;
+    }
+    
+    .stats {
+        gap: 30px;
+    }
+    
+    .stat-value {
+        font-size: 24px;
+    }
+    
+    .pricing-row {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        font-size: 12px;
+    }
+}

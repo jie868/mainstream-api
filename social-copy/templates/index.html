@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社媒文案生成器 - 爆款文案一键生成</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 背景装饰 -->
+        <div class="bg-decoration">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">社媒文案生成器</span>
+            </div>
+            <p class="subtitle">小红书 · 抖音 · 微博 · 朋友圈 爆款文案一键生成</p>
+        </header>
+        
+        <!-- 主内容 -->
+        <main class="main-content">
+            <!-- 输入区域 -->
+            <div class="input-section">
+                <div class="form-group">
+                    <label for="topic">📝 内容主题</label>
+                    <textarea id="topic" placeholder="输入你想要发布的内容主题，例如：分享一款好用的咖啡机/教人做简历/吐槽加班..." rows="4"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="platform">📱 目标平台</label>
+                        <select id="platform">
+                            <option value="小红书">小红书</option>
+                            <option value="抖音">抖音</option>
+                            <option value="微博">微博</option>
+                            <option value="朋友圈">朋友圈</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="style">🎨 文案风格</label>
+                        <select id="style">
+                            <option value="种草">种草推荐</option>
+                            <option value="干货">知识干货</option>
+                            <option value="情感">情感共鸣</option>
+                            <option value="搞笑">搞笑段子</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="word_count">📏 字数要求</label>
+                        <select id="word_count">
+                            <option value="300">300字</option>
+                            <option value="500" selected>500字</option>
+                            <option value="800">800字</option>
+                            <option value="1000">1000字</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">🚀 生成爆款文案</span>
+                    <span class="btn-loading" style="display:none">
+                        <span class="spinner"></span>
+                        生成中...
+                    </span>
+                </button>
+                
+                <p class="price-tip">💰 每次0.05元，首充5次免费</p>
+            </div>
+            
+            <!-- 输出区域 -->
+            <div id="outputSection" class="output-section" style="display:none">
+                <div class="output-header">
+                    <h3>✨ 生成结果</h3>
+                    <button id="copyBtn" class="copy-btn">📋 复制全文</button>
+                </div>
+                <div id="outputContent" class="output-content"></div>
+            </div>
+            
+            <!-- 加载状态 -->
+            <div id="loadingState" class="loading-state" style="display:none">
+                <div class="loading-spinner"></div>
+                <p>AI正在生成爆款文案...</p>
+                <p class="loading-tip">去AI味中，请稍候~</p>
+            </div>
+            
+            <!-- 错误提示 -->
+            <div id="errorState" class="error-state" style="display:none">
+                <p id="errorMessage"></p>
+                <button onclick="retry()" class="retry-btn">重试</button>
+            </div>
+        </main>
+        
+        <!-- 平台特性 -->
+        <section class="platform-info">
+            <h3>🎯 平台特性速览</h3>
+            <div class="platform-cards">
+                <div class="platform-card">
+                    <div class="platform-icon">📕</div>
+                    <h4>小红书</h4>
+                    <p>种草属性强，利他性内容更受欢迎</p>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">🎬</div>
+                    <h4>抖音</h4>
+                    <p>开头3秒定生死，要有悬念和冲突</p>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">📢</div>
+                    <h4>微博</h4>
+                    <p>140字限制，话题性强便于转发</p>
+                </div>
+                <div class="platform-card">
+                    <div class="platform-icon">👥</div>
+                    <h4>朋友圈</h4>
+                    <p>生活化表达，避免太营销感</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 底部 -->
+        <footer class="footer">
+            <p>Powered by AI · 去AI味的爆款文案</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
